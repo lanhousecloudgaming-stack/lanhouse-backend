@@ -23,7 +23,8 @@
     "jsonwebtoken": "^9.0.3",
     "knex": "^3.0.1",
     "pg": "^8.11.2",
-    "redis": "^4.6.10"
+    "redis": "^4.6.10",
+    "stripe": "^14.21.0"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
