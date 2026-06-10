@@ -8,6 +8,7 @@ const config_1 = require("./config");
 const connection_1 = require("./db/connection");
 const client_1 = require("./redis/client");
 const auth_1 = require("./middleware/auth");
+const auth_2 = require("./routes/auth");
 const session_1 = require("./routes/session");
 const session_manager_1 = require("./services/session-manager");
 const connection_2 = require("./db/connection");
@@ -16,10 +17,11 @@ async function start() {
     const app = (0, fastify_1.default)({ logger: true });
     try {
         // Register CORS
-        await app.register(require('fastify-cors'));
+        await app.register(require('@fastify/cors'));
         await (0, auth_1.registerAuth)(app);
         await (0, connection_1.initDatabase)();
         await (0, client_1.initRedis)();
+        await (0, auth_2.registerAuthRoutes)(app, connection_2.db);
         await (0, session_1.registerSessionRoutes)(app);
         app.get('/health', async () => ({ status: 'ok' }));
         // Background cleanup a cada minuto

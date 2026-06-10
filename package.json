@@ -13,17 +13,20 @@
   },
   "dependencies": {
     "@aws-sdk/client-ec2": "^3.400.0",
+    "@fastify/cors": "^8.5.0",
+    "@fastify/jwt": "^7.2.4",
+    "@types/jsonwebtoken": "^9.0.10",
     "axios": "^1.6.0",
     "bcrypt": "^5.1.1",
     "dotenv": "^16.3.1",
     "fastify": "^4.24.3",
-    "fastify-cors": "^6.1.0",
-    "fastify-jwt": "^4.2.0",
+    "jsonwebtoken": "^9.0.3",
     "knex": "^3.0.1",
     "pg": "^8.11.2",
     "redis": "^4.6.10"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/fastify-jwt": "^0.4.3",
     "@types/jest": "^29.5.7",
     "@types/node": "^20.8.0",
