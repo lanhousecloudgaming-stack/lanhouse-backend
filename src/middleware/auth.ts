@@ -1,4 +1,4 @@
-import fastifyJwt from 'fastify-jwt';
+import fastifyJwt from '@fastify/jwt';
 import { config } from '../config';
 
 export async function registerAuth(app: any) {
