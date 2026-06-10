@@ -14,7 +14,7 @@ async function start() {
 
   try {
     // Register CORS
-    await app.register(require('fastify-cors'));
+    await app.register(require('@fastify/cors'));
     await registerAuth(app);
 
     await initDatabase();

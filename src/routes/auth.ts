@@ -4,7 +4,7 @@ import { UserRepository } from '../repositories/user-repository';
 import { AuthService } from '../services/auth-service';
 import { RegisterRequest, LoginRequest } from '../types';
 
-export async function registerAuthRoutes(app: FastifyInstance, db: Knex) {
+export async function registerAuthRoutes(app: any, db: Knex) {
   const userRepo = new UserRepository(db);
   const authService = new AuthService(userRepo);
 
