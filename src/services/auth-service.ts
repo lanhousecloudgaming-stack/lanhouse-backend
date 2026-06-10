@@ -11,6 +11,16 @@ export class AuthService {
     password: string;
     subscriptionPlan: 'pro' | 'ultra';
   }): Promise<{ userId: string; token: string }> {
+    // Validate email format
+    if (!data.email.includes('@')) {
+      throw new Error('Invalid email format');
+    }
+
+    // Validate password length
+    if (data.password.length < 8) {
+      throw new Error('Password must be at least 8 characters');
+    }
+
     const passwordHash = await bcrypt.hash(data.password, 10);
 
     try {

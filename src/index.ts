@@ -3,6 +3,7 @@ import { config } from './config';
 import { initDatabase } from './db/connection';
 import { initRedis } from './redis/client';
 import { registerAuth } from './middleware/auth';
+import { registerAuthRoutes } from './routes/auth';
 import { registerSessionRoutes } from './routes/session';
 import { SessionManager } from './services/session-manager';
 import { db } from './db/connection';
@@ -19,6 +20,7 @@ async function start() {
     await initDatabase();
     await initRedis();
 
+    await registerAuthRoutes(app, db);
     await registerSessionRoutes(app);
 
     app.get('/health', async () => ({ status: 'ok' }));
