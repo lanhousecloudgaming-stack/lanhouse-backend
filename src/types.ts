@@ -58,3 +58,31 @@ export interface AuthResponse {
   userId: string;
   token: string;
 }
+
+export interface SubscriptionRequest {
+  planTier: 'pro' | 'ultra';
+}
+
+export interface ChangePlanRequest {
+  newPlanTier: 'pro' | 'ultra';
+}
+
+export interface SubscriptionResponse {
+  subscriptionId: string;
+  customerId: string;
+  planTier: 'pro' | 'ultra';
+}
+
+export interface InvoiceResponse {
+  id: string;
+  amount_due: number;
+  amount_paid: number;
+  currency: string;
+  status: string;
+  created: number;
+}
+
+export interface UsageResponse {
+  hoursRecorded: number;
+  timestamp: number;
+}
