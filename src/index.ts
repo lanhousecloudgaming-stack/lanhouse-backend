@@ -5,6 +5,7 @@ import { initRedis } from './redis/client';
 import { registerAuth } from './middleware/auth';
 import { registerAuthRoutes } from './routes/auth';
 import { registerSessionRoutes } from './routes/session';
+import { registerBillingRoutes } from './routes/billing';
 import { SessionManager } from './services/session-manager';
 import { db } from './db/connection';
 import { redisClient } from './redis/client';
@@ -22,6 +23,7 @@ async function start() {
 
     await registerAuthRoutes(app, db);
     await registerSessionRoutes(app);
+    await registerBillingRoutes(app, db);
 
     app.get('/health', async () => ({ status: 'ok' }));
 
