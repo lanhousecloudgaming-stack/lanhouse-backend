@@ -35,4 +35,31 @@ export class UserRepository {
 
     return user || null;
   }
+
+  async updateSubscription(
+    id: string,
+    data: {
+      stripeCustomerId?: string;
+      stripeSubscriptionId?: string;
+      subscriptionPlan?: 'pro' | 'ultra';
+    }
+  ): Promise<User> {
+    const updateData: any = {};
+    if (data.stripeCustomerId) {
+      updateData.stripe_customer_id = data.stripeCustomerId;
+    }
+    if (data.stripeSubscriptionId) {
+      updateData.stripe_subscription_id = data.stripeSubscriptionId;
+    }
+    if (data.subscriptionPlan) {
+      updateData.subscription_plan = data.subscriptionPlan;
+    }
+
+    const [user] = await this.db('users')
+      .where({ id })
+      .update(updateData)
+      .returning('*');
+
+    return user;
+  }
 }

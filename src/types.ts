@@ -7,6 +7,8 @@ export interface User {
   email: string;
   password_hash: string;
   subscription_plan: InstanceTier;
+  stripe_customer_id?: string;
+  stripe_subscription_id?: string;
   created_at: Date;
 }
 
