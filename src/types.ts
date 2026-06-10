@@ -1,0 +1,42 @@
+export type SessionStatus = 'creating' | 'ready' | 'active' | 'terminating' | 'error';
+export type InstanceTier = 'pro' | 'ultra';
+export type PlatformId = 'steam' | 'epic' | 'battlenet';
+
+export interface User {
+  id: string;
+  email: string;
+  password_hash: string;
+  subscription_plan: InstanceTier;
+  created_at: Date;
+}
+
+export interface Session {
+  id: string;
+  user_id: string;
+  game_id: string;
+  platform_id: PlatformId;
+  instance_id: string | null;
+  instance_ip: string | null;
+  started_at: Date;
+  ended_at: Date | null;
+  duration_minutes: number | null;
+  status: SessionStatus;
+}
+
+export interface StartSessionRequest {
+  gameId: string;
+  steamId: string;
+  platformId: PlatformId;
+  tier: InstanceTier;
+}
+
+export interface CachedSession {
+  userId: string;
+  gameId: string;
+  platformId: PlatformId;
+  instanceId: string | null;
+  instanceIp: string | null;
+  status: SessionStatus;
+  lastActivityAt: number;
+  createdAt: number;
+}
